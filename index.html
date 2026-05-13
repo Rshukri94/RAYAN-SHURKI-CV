@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayan Shukri — IT Operations Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1822;
+    --bg-2: #122130;
+    --paper: #f4ede1;
+    --paper-2: #ebe1cd;
+    --ink: #0b1420;
+    --ink-soft: #2a3a4d;
+    --gold: #c9a25a;
+    --gold-bright: #e0b96b;
+    --rule: rgba(244, 237, 225, 0.14);
+    --rule-strong: rgba(244, 237, 225, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body[dir="rtl"] { font-family: 'Tajawal', sans-serif; }
+  body[dir="rtl"] h1.name,
+  body[dir="rtl"] .section-title,
+  body[dir="rtl"] .summary-text,
+  body[dir="rtl"] .job-left h3,
+  body[dir="rtl"] .expertise-cat h4,
+  body[dir="rtl"] .edu-item h5,
+  body[dir="rtl"] .cert-item h5,
+  body[dir="rtl"] .cta h2,
+  body[dir="rtl"] .ach-year,
+  body[dir="rtl"] .stat .num {
+    font-family: 'Amiri', 'Fraunces', serif;
+  }
+  body[dir="rtl"] .role,
+  body[dir="rtl"] .job-date,
+  body[dir="rtl"] .cta p,
+  body[dir="rtl"] .edu-item p,
+  body[dir="rtl"] .cert-item p {
+    font-family: 'Amiri', serif;
+    font-style: normal;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.93 0 0 0 0 0.88 0 0 0 0.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  .top-rail {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 22px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, rgba(14,24,34,0.85), rgba(14,24,34,0));
+    border-bottom: 1px solid var(--rule);
+  }
+  .monogram {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+  .monogram span { color: var(--gold); }
+  .top-rail-right { display: flex; align-items: center; gap: 28px; }
+  .top-rail nav {
+    display: flex;
+    gap: 32px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+  }
+  body[dir="rtl"] .top-rail nav { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .top-rail nav a {
+    color: var(--paper);
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .top-rail nav a:hover { opacity: 1; color: var(--gold-bright); }
+
+  .lang-toggle {
+    display: flex;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .lang-toggle button {
+    background: transparent;
+    color: var(--paper);
+    border: none;
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .lang-toggle button.active {
+    background: var(--gold);
+    color: var(--ink);
+    opacity: 1;
+  }
+  .lang-toggle button:not(.active):hover { opacity: 1; }
+
+  .hero {
+    min-height: 100vh;
+    padding: 140px 48px 80px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    right: -180px;
+    width: 520px;
+    height: 520px;
+    background-image:
+      radial-gradient(circle at center, transparent 28%, var(--gold) 28.5%, var(--gold) 29%, transparent 29.5%),
+      radial-gradient(circle at center, transparent 38%, var(--gold) 38.5%, var(--gold) 39%, transparent 39.5%),
+      radial-gradient(circle at center, transparent 48%, var(--gold) 48.5%, var(--gold) 49%, transparent 49.5%);
+    opacity: 0.1;
+    pointer-events: none;
+    animation: spin 120s linear infinite;
+    z-index: 0;
+  }
+  body[dir="rtl"] .hero::before { right: auto; left: -180px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-left { position: relative; z-index: 2; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease-out 0.2s forwards;
+  }
+  body[dir="rtl"] .eyebrow { text-transform: none; letter-spacing: 0.05em; font-size: 13px; }
+  .eyebrow::before {
+    content: '';
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1.name {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 9vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--paper);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.4s forwards;
+  }
+  body[dir="rtl"] h1.name { line-height: 1.05; letter-spacing: 0; }
+  h1.name em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-bright);
+  }
+  body[dir="rtl"] h1.name em { font-style: normal; }
+
+  .role {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--paper);
+    margin-bottom: 36px;
+    max-width: 540px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.6s forwards;
+  }
+  .role.animate-done { opacity: 0.7; }
+
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out 0.8s forwards;
+  }
+  .hero-meta div { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  body[dir="rtl"] .hero-meta .label { text-transform: none; letter-spacing: 0.03em; font-size: 12px; }
+  .hero-meta .value { color: var(--paper); font-weight: 400; }
+  .hero-meta a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .hero-meta a:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+
+  /* PORTRAIT */
+  .portrait-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 460px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 1.2s ease-out 0.6s forwards;
+  }
+  .portrait-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
+    transform: rotate(-1deg);
+  }
+  .portrait-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(14,24,34,0.55));
+    pointer-events: none;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.02) saturate(0.95);
+    display: block;
+  }
+  .portrait-decor {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--gold);
+    transform: rotate(-1deg) translate(16px, 16px);
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.5;
+  }
+  .portrait-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    color: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+  body[dir="rtl"] .portrait-caption { font-family: 'Amiri', serif; font-style: normal; }
+  .portrait-caption .seal {
+    color: var(--gold-bright);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 48px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--paper);
+    opacity: 0.5;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  body[dir="rtl"] .scroll-cue { left: auto; right: 48px; text-transform: none; letter-spacing: 0.05em; font-size: 12px; }
+  .scroll-cue::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--paper);
+    animation: stretch 2s ease-in-out infinite;
+    transform-origin: left;
+  }
+  body[dir="rtl"] .scroll-cue::after { transform-origin: right; }
+  @keyframes stretch {
+    0%, 100% { transform: scaleX(1); opacity: 0.5; }
+    50% { transform: scaleX(1.5); opacity: 1; }
+  }
+
+  section { position: relative; padding: 120px 48px; }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    margin-bottom: 80px;
+    align-items: start;
+  }
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    padding-top: 14px;
+    border-top: 1px solid var(--gold);
+  }
+  body[dir="rtl"] .section-num { font-family: 'Amiri', serif; font-style: normal; }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+  body[dir="rtl"] .section-title { line-height: 1.3; letter-spacing: 0; }
+  .section-title em { font-style: italic; color: var(--gold-bright); }
+  body[dir="rtl"] .section-title em { font-style: normal; }
+
+  .summary { background: var(--bg-2); border-top: 1px solid var(--rule); }
+  .summary-text {
+    grid-column: 2;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.5;
+    color: var(--paper);
+    max-width: 980px;
+    letter-spacing: -0.01em;
+  }
+  body[dir="rtl"] .summary-text { line-height: 1.85; letter-spacing: 0; }
+  .summary-text strong { font-weight: 500; color: var(--gold-bright); }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+  .experience-grid > .section-num { padding-top: 0; }
+
+  .job {
+    border-top: 1px solid var(--rule);
+    padding: 48px 0;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    transition: background 0.3s;
+  }
+  .job:hover { background: rgba(244,237,225,0.02); }
+  .job:last-child { border-bottom: 1px solid var(--rule); }
+
+  .job-left h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 6px;
+  }
+  body[dir="rtl"] .job-left h3 { line-height: 1.3; letter-spacing: 0; }
+  .job-company {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  body[dir="rtl"] .job-company { text-transform: none; letter-spacing: 0.02em; font-size: 15px; }
+  .job-date {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--paper);
+    opacity: 0.55;
+  }
+  .job-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 10px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  body[dir="rtl"] .job-tag { text-transform: none; letter-spacing: 0.03em; font-size: 11px; }
+
+  .job-right ul { list-style: none; }
+  .job-right li {
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--paper);
+    opacity: 0.82;
+  }
+  body[dir="rtl"] .job-right li {
+    padding-left: 0;
+    padding-right: 22px;
+    line-height: 1.85;
+    font-size: 16px;
+  }
+  .job-right li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 10px;
+    height: 1px;
+    background: var(--gold);
+  }
+  body[dir="rtl"] .job-right li::before { left: auto; right: 0; }
+  .job-right li strong { color: var(--paper); font-weight: 600; opacity: 1; }
+
+  .expertise { background: var(--bg-2); border-top: 1px solid var(--rule); }
+  .expertise-grid {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+  .expertise-cat {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 22px;
+  }
+  .expertise-cat h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+  }
+  body[dir="rtl"] .expertise-cat h4 { font-style: normal; }
+  .expertise-cat .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .expertise-cat .tag {
+    font-size: 12px;
+    padding: 6px 12px;
+    background: rgba(244,237,225,0.04);
+    border: 1px solid var(--rule);
+    color: var(--paper);
+    border-radius: 2px;
+    transition: all 0.25s;
+    cursor: default;
+    font-weight: 400;
+  }
+  body[dir="rtl"] .expertise-cat .tag { font-size: 13px; }
+  .expertise-cat .tag:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .achievements-list { grid-column: 2; counter-reset: ach; }
+  .ach-item {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0;
+    transition: padding 0.3s;
+  }
+  .ach-item:hover { padding-left: 16px; }
+  body[dir="rtl"] .ach-item:hover { padding-left: 0; padding-right: 16px; }
+  .ach-item:first-child { border-top: 1px solid var(--rule); }
+
+  .ach-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--gold);
+  }
+  .ach-num::before { counter-increment: ach; content: counter(ach, decimal-leading-zero); }
+  .ach-year {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--paper);
+  }
+  .ach-text {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--paper);
+    opacity: 0.85;
+  }
+  body[dir="rtl"] .ach-text { line-height: 1.8; }
+  .ach-text strong { color: var(--gold-bright); font-weight: 500; }
+
+  .footer-section {
+    background: var(--bg-2);
+    border-top: 1px solid var(--rule);
+    padding: 120px 48px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .footer-block h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+  body[dir="rtl"] .footer-block h4 { text-transform: none; letter-spacing: 0.05em; font-size: 14px; }
+  .edu-item, .cert-item {
+    border-top: 1px solid var(--rule);
+    padding: 20px 0;
+    position: relative;
+  }
+  .edu-item:last-child, .cert-item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .edu-item h5, .cert-item h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--paper);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+    padding-right: 60px;
+  }
+  body[dir="rtl"] .edu-item h5, body[dir="rtl"] .cert-item h5 {
+    padding-right: 0;
+    padding-left: 60px;
+    letter-spacing: 0;
+  }
+  .edu-item p, .cert-item p {
+    font-size: 13px;
+    color: var(--paper);
+    opacity: 0.6;
+    font-style: italic;
+  }
+  body[dir="rtl"] .edu-item p, body[dir="rtl"] .cert-item p { font-size: 15px; }
+  .edu-item .year, .cert-item .year {
+    position: absolute;
+    right: 0;
+    top: 20px;
+    font-family: 'Fraunces', serif;
+    color: var(--gold);
+    font-style: italic;
+    font-size: 16px;
+  }
+  body[dir="rtl"] .edu-item .year, body[dir="rtl"] .cert-item .year {
+    right: auto;
+    left: 0;
+    font-family: 'Amiri', serif;
+    font-style: normal;
+  }
+
+  .cta {
+    padding: 140px 48px;
+    text-align: center;
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,162,90,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .cta h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+    position: relative;
+  }
+  body[dir="rtl"] .cta h2 { line-height: 1.3; letter-spacing: 0; }
+  .cta h2 em { font-style: italic; color: var(--gold-bright); }
+  body[dir="rtl"] .cta h2 em { font-style: normal; }
+  .cta p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--paper);
+    opacity: 0.6;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .cta-btns {
+    display: inline-flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+  }
+  .btn {
+    padding: 18px 36px;
+    background: var(--gold);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: 1px solid var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  body[dir="rtl"] .btn { text-transform: none; letter-spacing: 0.03em; font-size: 14px; }
+  .btn:hover {
+    background: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -8px rgba(201,162,90,0.5);
+  }
+  .btn.ghost {
+    background: transparent;
+    color: var(--paper);
+    border-color: var(--rule-strong);
+  }
+  .btn.ghost:hover {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+
+  .footer-rail {
+    padding: 32px 48px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    opacity: 0.5;
+  }
+  body[dir="rtl"] .footer-rail { text-transform: none; letter-spacing: 0.03em; font-size: 13px; }
+  .footer-rail .mono { font-family: 'Fraunces', serif; font-style: italic; text-transform: none; letter-spacing: 0; }
+  body[dir="rtl"] .footer-rail .mono { font-family: 'Amiri', serif; font-style: normal; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Language visibility */
+  .ar-only { display: none; }
+  body[dir="rtl"] .en-only { display: none; }
+  body[dir="rtl"] .ar-only { display: inline; }
+  body[dir="rtl"] ul.en-only { display: none; }
+  body[dir="rtl"] ul.ar-only { display: block; }
+  ul.ar-only { display: none; }
+
+  @media (max-width: 960px) {
+    .top-rail { padding: 14px 20px; }
+    .top-rail nav { gap: 18px; font-size: 10px; }
+    .top-rail-right { gap: 14px; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 110px 24px 60px;
+      gap: 50px;
+    }
+    .hero::before { width: 320px; height: 320px; right: -100px; top: 40%; }
+    .portrait-wrap { max-width: 300px; order: -1; }
+    section { padding: 80px 24px; }
+    .section-header, .experience-grid, .expertise-grid, .achievements-list {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .expertise-grid { grid-column: 1; grid-template-columns: 1fr; }
+    .summary-text { grid-column: 1; }
+    .achievements-list { grid-column: 1; }
+    .job { grid-template-columns: 1fr; gap: 20px; padding: 32px 0; }
+    .footer-grid { grid-template-columns: 1fr; gap: 50px; }
+    .footer-section { padding: 80px 24px; }
+    .ach-item { grid-template-columns: 60px 1fr; }
+    .ach-num { display: none; }
+    .cta { padding: 80px 24px; }
+    .scroll-cue { left: 24px; }
+    body[dir="rtl"] .scroll-cue { left: auto; right: 24px; }
+    .footer-rail { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .top-rail nav { display: none; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body dir="ltr">
+
+<div class="top-rail">
+  <div class="monogram">R<span>·</span>S</div>
+  <div class="top-rail-right">
+    <nav>
+      <a href="#summary"><span class="en-only">Summary</span><span class="ar-only">نبذة</span></a>
+      <a href="#experience"><span class="en-only">Experience</span><span class="ar-only">الخبرات</span></a>
+      <a href="#expertise"><span class="en-only">Expertise</span><span class="ar-only">المهارات</span></a>
+      <a href="#achievements"><span class="en-only">Work</span><span class="ar-only">الأعمال</span></a>
+      <a href="#contact"><span class="en-only">Contact</span><span class="ar-only">تواصل</span></a>
+    </nav>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-ar" onclick="setLang('ar')">ع</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="en-only">Curriculum Vitae · MMXXVI</span>
+      <span class="ar-only">السيرة الذاتية · ٢٠٢٦</span>
+    </div>
+    <h1 class="name">
+      <span class="en-only">Rayan<br><em>Shukri.</em></span>
+      <span class="ar-only">ريان<br><em>شكري</em></span>
+    </h1>
+    <p class="role">
+      <span class="en-only">IT Operations Manager driving digital transformation, governance, and zero-disruption operations across smart city infrastructure.</span>
+      <span class="ar-only">مدير عمليات تقنية المعلومات، يقود التحول الرقمي والحوكمة وعمليات بلا انقطاع عبر البنية التحتية للمدن الذكية.</span>
+    </p>
+    <div class="hero-meta">
+      <div>
+        <span class="label"><span class="en-only">Based</span><span class="ar-only">المقر</span></span>
+        <span class="value"><span class="en-only">Madinah, Saudi Arabia</span><span class="ar-only">المدينة المنورة، السعودية</span></span>
+      </div>
+      <div>
+        <span class="label"><span class="en-only">Contact</span><span class="ar-only">البريد</span></span>
+        <a class="value" href="mailto:Rshukri94@gmail.com">Rshukri94@gmail.com</a>
+      </div>
+      <div>
+        <span class="label"><span class="en-only">Phone</span><span class="ar-only">الهاتف</span></span>
+        <a class="value" href="tel:+966560550567" dir="ltr">+966 56 055 0567</a>
+      </div>
+      <div>
+        <span class="label"><span class="en-only">Network</span><span class="ar-only">الشبكة</span></span>
+        <a class="value" href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="portrait-wrap">
+    <div class="portrait-decor"></div>
+    <div class="portrait-frame">
+      <img src="rayan.jpg" alt="Rayan Shukri">
+      <div class="portrait-caption">
+        <span><span class="en-only">Rayan Shukri</span><span class="ar-only">ريان شكري</span></span>
+        <span class="seal">— MMXXVI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span class="en-only">Scroll</span>
+    <span class="ar-only">انزل</span>
+  </div>
+</header>
+
+<section id="summary" class="summary">
+  <div class="section-header">
+    <div class="section-num">
+      <span class="en-only">§ 01 — Profile</span>
+      <span class="ar-only">§ ٠١ — النبذة</span>
+    </div>
+    <h2 class="section-title">
+      <span class="en-only">A leader of <em>operations</em>, governance & quiet uptime.</span>
+      <span class="ar-only">قائدٌ في <em>العمليات</em> والحوكمة والاستقرار التشغيلي.</span>
+    </h2>
+  </div>
+  <p class="summary-text reveal">
+    <span class="en-only">Results-driven <strong>IT Operations Manager</strong> with 9+ years leading digital transformation, governance, and mission-critical systems across smart city, hospitality, and education. Proven expertise in <strong>cloud infrastructure (Azure)</strong>, vendor & SLA management, cybersecurity, and IT cost optimization &mdash; consistently delivering <strong>zero-disruption operations</strong> and measurable savings. PMP-certified leader with a track record of founding innovative applications, executing high-impact infrastructure projects, and building collaborative, high-performing teams. Currently pursuing a <strong>Master&rsquo;s in Artificial Intelligence</strong> to drive the next wave of AI-enabled IT operations.</span>
+    <span class="ar-only"><strong>مدير عمليات تقنية معلومات</strong> يقود النتائج، يمتلك أكثر من ٩ سنوات من الخبرة في قيادة التحول الرقمي والحوكمة والأنظمة الحيوية عبر قطاعات المدن الذكية والضيافة والتعليم. خبرة مثبتة في <strong>البنية التحتية السحابية (Azure)</strong> وإدارة المورّدين واتفاقيات مستوى الخدمة، والأمن السيبراني، وتحسين تكاليف تقنية المعلومات — مع تقديم <strong>عمليات بلا انقطاع</strong> ووفورات قابلة للقياس باستمرار. حاصل على شهادة PMP، ولديه سجل حافل بتأسيس تطبيقات مبتكرة وتنفيذ مشاريع بنية تحتية مؤثرة وبناء فرق متعاونة عالية الأداء. يدرس حالياً <strong>ماجستير الذكاء الاصطناعي</strong> لقيادة الموجة القادمة من عمليات تقنية المعلومات المُمكَّنة بالذكاء الاصطناعي.</span>
+  </p>
+</section>
+
+<section id="experience" class="experience">
+  <div class="experience-grid">
+    <div class="section-num">
+      <span class="en-only">§ 02 — Experience</span>
+      <span class="ar-only">§ ٠٢ — الخبرات</span>
+    </div>
+    <div>
+      <h2 class="section-title" style="margin-bottom: 60px;">
+        <span class="en-only">Roles & <em>responsibilities.</em></span>
+        <span class="ar-only">المناصب و<em>المسؤوليات.</em></span>
+      </h2>
+
+      <article class="job reveal">
+        <div class="job-left">
+          <h3>
+            <span class="en-only">IT Operations Manager</span>
+            <span class="ar-only">مدير عمليات تقنية المعلومات</span>
+          </h3>
+          <div class="job-company">
+            <span class="en-only">Knowledge Economic City</span>
+            <span class="ar-only">مدينة المعرفة الاقتصادية</span>
+          </div>
+          <div class="job-date">
+            <span class="en-only">January 2026 — Present</span>
+            <span class="ar-only">يناير ٢٠٢٦ — حتى الآن</span>
+          </div>
+          <span class="job-tag">
+            <span class="en-only">Current Role</span>
+            <span class="ar-only">المنصب الحالي</span>
+          </span>
+        </div>
+        <div class="job-right">
+          <ul class="en-only">
+            <li><strong>IT Onboarding & Access Governance:</strong> Established end-to-end onboarding covering device standards, Active Directory provisioning, Microsoft 365 licensing, and BioTime profiles — delivering Day-1 readiness with audit-ready access logs.</li>
+            <li><strong>Mission-Critical Systems:</strong> Own uptime of core platforms (ERP, Sadiq, Zabbix, Logi, Cisco Telephony, BioTime) through proactive monitoring and SLA-driven incident response — ensuring zero disruption to business operations.</li>
+            <li><strong>Vendor & SLA Management:</strong> Manage IT vendor portfolio (network, CCTV, printers, maintenance) through defined SLAs, KPI tracking, and periodic performance evaluations.</li>
+            <li><strong>Software Governance & Cost Control:</strong> Centralized all software procurement, eliminated duplicate/unused licenses, and enforced compliance — directly reducing recurring subscription costs.</li>
+            <li><strong>IT Cost Optimization:</strong> Identified and executed cost-saving initiatives, renegotiated vendor contracts, and replaced inefficient solutions with optimized alternatives.</li>
+            <li><strong>Business Systems Integration:</strong> Partner with Projects, Sales, and Leasing teams to translate business needs into technical requirements, coordinating ERP implementations.</li>
+            <li><strong>Operational Continuity:</strong> Eliminated single points of failure through backup, redundancy, and failover strategies — maintaining high availability across all infrastructure.</li>
+            <li><strong>Proactive Monitoring:</strong> Deployed Zabbix-based monitoring with defined alerting and escalation processes — transitioning operations from reactive to preventive maintenance.</li>
+          </ul>
+          <ul class="ar-only">
+            <li><strong>تأهيل الموظفين وحوكمة الوصول:</strong> أسّس إطاراً شاملاً للتأهيل يغطي معايير الأجهزة وتفعيل حسابات Active Directory وتراخيص Microsoft 365 وملفات BioTime — مع تحقيق جاهزية اليوم الأول وسجلات وصول جاهزة للتدقيق.</li>
+            <li><strong>الأنظمة الحيوية:</strong> إدارة وقت تشغيل المنصات الأساسية (ERP، صادق، Zabbix، Logi، Cisco Telephony، BioTime) عبر المراقبة الاستباقية والاستجابة للحوادث وفق اتفاقيات الخدمة — لضمان عمليات بلا انقطاع.</li>
+            <li><strong>إدارة المورّدين واتفاقيات الخدمة:</strong> إدارة محفظة مورّدي تقنية المعلومات (الشبكات، الكاميرات، الطابعات، الصيانة) عبر اتفاقيات خدمة محددة، ومتابعة مؤشرات الأداء وتقييمات دورية.</li>
+            <li><strong>حوكمة البرمجيات وضبط التكاليف:</strong> مَركَزة جميع مشتريات البرمجيات، وإلغاء التراخيص المكررة وغير المستخدمة، وفرض الامتثال — مما خفّض التكاليف المتكررة بشكل مباشر.</li>
+            <li><strong>تحسين تكاليف تقنية المعلومات:</strong> تحديد وتنفيذ مبادرات توفير التكاليف، وإعادة التفاوض مع المورّدين، واستبدال الحلول غير الفعّالة ببدائل محسّنة.</li>
+            <li><strong>تكامل الأنظمة التجارية:</strong> التعاون مع فرق المشاريع والمبيعات والتأجير لترجمة الاحتياجات إلى متطلبات تقنية، وتنسيق تنفيذ نظام ERP.</li>
+            <li><strong>استمرارية العمليات:</strong> إزالة نقاط الفشل المفردة عبر استراتيجيات النسخ الاحتياطي والتكرار وتجاوز الأعطال — مع الحفاظ على توفر عالٍ عبر كامل البنية التحتية.</li>
+            <li><strong>المراقبة الاستباقية:</strong> نشر نظام مراقبة Zabbix مع تعريف عمليات التنبيه والتصعيد — والانتقال من التشغيل التفاعلي إلى الصيانة الوقائية.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-left">
+          <h3>
+            <span class="en-only">Senior IT Operations Specialist</span>
+            <span class="ar-only">أخصائي أول عمليات تقنية المعلومات</span>
+          </h3>
+          <div class="job-company">
+            <span class="en-only">Knowledge Economic City</span>
+            <span class="ar-only">مدينة المعرفة الاقتصادية</span>
+          </div>
+          <div class="job-date">
+            <span class="en-only">January 2023 — December 2025</span>
+            <span class="ar-only">يناير ٢٠٢٣ — ديسمبر ٢٠٢٥</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <ul class="en-only">
+            <li>Spearheaded IT project management and coordination, ensuring seamless execution and alignment with organizational goals.</li>
+            <li>Oversaw cloud infrastructure management (Azure), optimizing performance, security, and scalability.</li>
+            <li>Led implementation and monitoring of cybersecurity frameworks, protecting systems and ensuring compliance with industry standards.</li>
+            <li>Developed and enforced comprehensive IT policies and procedures, establishing robust governance and operational consistency.</li>
+            <li>Directed incident and disaster recovery management, ensuring swift resolution of critical issues and minimizing downtime.</li>
+          </ul>
+          <ul class="ar-only">
+            <li>قاد إدارة وتنسيق مشاريع تقنية المعلومات، لضمان التنفيذ السلس والتوافق مع أهداف المؤسسة.</li>
+            <li>أشرف على إدارة البنية التحتية السحابية (Azure)، مع تحسين الأداء والأمن وقابلية التوسع.</li>
+            <li>قاد تنفيذ ومراقبة أطر الأمن السيبراني، لحماية الأنظمة وضمان الامتثال لمعايير الصناعة.</li>
+            <li>طوّر وأنفذ سياسات وإجراءات شاملة لتقنية المعلومات، مما أسّس حوكمة قوية واتساقاً تشغيلياً.</li>
+            <li>أدار حوادث ومتطلبات التعافي من الكوارث، لضمان الحل السريع للقضايا الحرجة وتقليل وقت التوقف.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-left">
+          <h3>
+            <span class="en-only">IT Operations & Smart City Specialist</span>
+            <span class="ar-only">أخصائي عمليات تقنية المعلومات والمدن الذكية</span>
+          </h3>
+          <div class="job-company">
+            <span class="en-only">Knowledge Economic City</span>
+            <span class="ar-only">مدينة المعرفة الاقتصادية</span>
+          </div>
+          <div class="job-date">
+            <span class="en-only">September 2020 — December 2022</span>
+            <span class="ar-only">سبتمبر ٢٠٢٠ — ديسمبر ٢٠٢٢</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <ul class="en-only">
+            <li>Managed smart city operations, integrating innovative technologies to enhance urban services.</li>
+            <li>Handled network management and troubleshooting, resolving connectivity issues and optimizing performance.</li>
+            <li>Oversaw cloud infrastructure (Azure), improving system reliability and scalability.</li>
+            <li>Coordinated IT projects, ensuring timely delivery aligned with organizational objectives.</li>
+            <li>Implemented cybersecurity measures and managed database systems, focusing on performance and data integrity.</li>
+          </ul>
+          <ul class="ar-only">
+            <li>أدار عمليات المدينة الذكية، ودمج التقنيات المبتكرة لتعزيز الخدمات الحضرية.</li>
+            <li>تولّى إدارة الشبكات وحلّ المشكلات، ومعالجة قضايا الاتصال وتحسين الأداء.</li>
+            <li>أشرف على البنية التحتية السحابية (Azure)، مع تحسين موثوقية النظام وقابلية التوسع.</li>
+            <li>نسّق مشاريع تقنية المعلومات، لضمان التسليم في الوقت المحدد بما يتوافق مع أهداف المؤسسة.</li>
+            <li>نفّذ تدابير الأمن السيبراني وأدار أنظمة قواعد البيانات، مع التركيز على الأداء وسلامة البيانات.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-left">
+          <h3>
+            <span class="en-only">IT Manager</span>
+            <span class="ar-only">مدير تقنية المعلومات</span>
+          </h3>
+          <div class="job-company">
+            <span class="en-only">Marriott International</span>
+            <span class="ar-only">ماريوت الدولية</span>
+          </div>
+          <div class="job-date">
+            <span class="en-only">January 2019 — September 2020</span>
+            <span class="ar-only">يناير ٢٠١٩ — سبتمبر ٢٠٢٠</span>
+          </div>
+          <span class="job-tag">
+            <span class="en-only">Promoted in 3 Months</span>
+            <span class="ar-only">ترقية خلال ٣ أشهر</span>
+          </span>
+        </div>
+        <div class="job-right">
+          <ul class="en-only">
+            <li>Promoted from IT System Supervisor to IT Manager within three months, recognized for leadership and technical expertise.</li>
+            <li>Led network management and troubleshooting, ensuring uninterrupted connectivity across hotel systems.</li>
+            <li>Directed user support and helpdesk services, providing timely solutions and enhancing staff productivity and guest satisfaction.</li>
+            <li>Managed server and system maintenance for hotel management platforms, minimizing downtime.</li>
+            <li>Spearheaded system upgrades and IT best practices, improving operational efficiency and security.</li>
+          </ul>
+          <ul class="ar-only">
+            <li>تمّت ترقيته من مشرف أنظمة تقنية المعلومات إلى مدير تقنية المعلومات خلال ثلاثة أشهر، تقديراً للقيادة والخبرة التقنية.</li>
+            <li>قاد إدارة الشبكات وحلّ المشكلات، لضمان اتصال متواصل عبر أنظمة الفندق.</li>
+            <li>أشرف على دعم المستخدمين وخدمات الدعم الفني، لتقديم حلول سريعة وتعزيز إنتاجية الموظفين ورضا النزلاء.</li>
+            <li>أدار صيانة الخوادم والأنظمة لمنصات إدارة الفنادق، مع تقليل وقت التوقف.</li>
+            <li>قاد ترقيات النظام وأفضل ممارسات تقنية المعلومات، لتحسين الكفاءة التشغيلية والأمن.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-left">
+          <h3>
+            <span class="en-only">IT Support Specialist</span>
+            <span class="ar-only">أخصائي دعم تقنية المعلومات</span>
+          </h3>
+          <div class="job-company">
+            <span class="en-only">New York Institute of Technology · USA</span>
+            <span class="ar-only">معهد نيويورك للتقنية · الولايات المتحدة</span>
+          </div>
+          <div class="job-date">
+            <span class="en-only">January 2016 — May 2018</span>
+            <span class="ar-only">يناير ٢٠١٦ — مايو ٢٠١٨</span>
+          </div>
+        </div>
+        <div class="job-right">
+          <ul class="en-only">
+            <li>Managed network troubleshooting and maintenance, ensuring reliable connectivity and prompt issue resolution.</li>
+            <li>Provided user support and helpdesk services to students, staff, and faculty.</li>
+            <li>Handled server installation and maintenance, ensuring optimal performance and uptime across the institute&rsquo;s systems.</li>
+            <li>Monitored and optimized system performance, minimizing disruption to IT infrastructure.</li>
+          </ul>
+          <ul class="ar-only">
+            <li>أدار حلّ مشكلات الشبكات وصيانتها، لضمان اتصال موثوق وحلّ سريع للمشكلات.</li>
+            <li>قدّم دعم المستخدمين وخدمات الدعم الفني للطلاب والموظفين وأعضاء هيئة التدريس.</li>
+            <li>تولّى تثبيت الخوادم وصيانتها، لضمان الأداء الأمثل ووقت التشغيل عبر أنظمة المعهد.</li>
+            <li>راقب وحسّن أداء النظام، لتقليل الاضطرابات في البنية التحتية لتقنية المعلومات.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="expertise" class="expertise">
+  <div class="section-header">
+    <div class="section-num">
+      <span class="en-only">§ 03 — Expertise</span>
+      <span class="ar-only">§ ٠٣ — المهارات</span>
+    </div>
+    <h2 class="section-title">
+      <span class="en-only">Skills, <em>stacks</em> & systems.</span>
+      <span class="ar-only">المهارات و<em>الأدوات</em> والأنظمة.</span>
+    </h2>
+  </div>
+  <div class="expertise-grid">
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Cloud & Identity</span>
+        <span class="ar-only">السحابة والهوية</span>
+      </h4>
+      <div class="tags">
+        <span class="tag">Microsoft Azure</span>
+        <span class="tag">Azure Active Directory</span>
+        <span class="tag">Microsoft 365 Admin</span>
+        <span class="tag">IAM</span>
+      </div>
+    </div>
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Enterprise Systems</span>
+        <span class="ar-only">أنظمة المؤسسات</span>
+      </h4>
+      <div class="tags">
+        <span class="tag">ERP</span>
+        <span class="tag">Oracle</span>
+        <span class="tag">Sadiq</span>
+        <span class="tag">Logi</span>
+        <span class="tag">BioTime</span>
+      </div>
+    </div>
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Infrastructure & Network</span>
+        <span class="ar-only">البنية التحتية والشبكات</span>
+      </h4>
+      <div class="tags">
+        <span class="tag">Cisco Telephony</span>
+        <span class="tag">Firewall Management</span>
+        <span class="tag">Network Administration</span>
+        <span class="tag">Disaster Recovery</span>
+      </div>
+    </div>
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Monitoring & ITSM</span>
+        <span class="ar-only">المراقبة وإدارة الخدمات</span>
+      </h4>
+      <div class="tags">
+        <span class="tag">Zabbix</span>
+        <span class="tag">ITSM Software</span>
+        <span class="tag">Incident Management</span>
+        <span class="tag">SLA Governance</span>
+      </div>
+    </div>
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Governance & Strategy</span>
+        <span class="ar-only">الحوكمة والاستراتيجية</span>
+      </h4>
+      <div class="tags">
+        <span class="tag">IT Policies</span>
+        <span class="tag">Vendor Management</span>
+        <span class="tag">Cost Optimization</span>
+        <span class="tag">Project Management</span>
+        <span class="tag">Cybersecurity</span>
+      </div>
+    </div>
+    <div class="expertise-cat reveal">
+      <h4>
+        <span class="en-only">Leadership & Soft Skills</span>
+        <span class="ar-only">القيادة والمهارات الشخصية</span>
+      </h4>
+      <div class="tags">
+        <span class="tag"><span class="en-only">Team Building</span><span class="ar-only">بناء الفرق</span></span>
+        <span class="tag"><span class="en-only">Conflict Resolution</span><span class="ar-only">حلّ النزاعات</span></span>
+        <span class="tag"><span class="en-only">Active Listening</span><span class="ar-only">الإصغاء الفعّال</span></span>
+        <span class="tag"><span class="en-only">UI/UX Thinking</span><span class="ar-only">تصميم تجربة المستخدم</span></span>
+        <span class="tag"><span class="en-only">Analytical Thinking</span><span class="ar-only">التفكير التحليلي</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" class="achievements">
+  <div class="section-header">
+    <div class="section-num">
+      <span class="en-only">§ 04 — Selected Work</span>
+      <span class="ar-only">§ ٠٤ — أعمال مختارة</span>
+    </div>
+    <h2 class="section-title">
+      <span class="en-only">Projects, awards & <em>products founded.</em></span>
+      <span class="ar-only">المشاريع، الجوائز و<em>المنتجات المؤسَّسة.</em></span>
+    </h2>
+  </div>
+  <div class="achievements-list">
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2023</span><span class="ar-only">٢٠٢٣</span></div>
+      <div class="ach-text">
+        <span class="en-only">Secured <strong>1st Place</strong> at the Film Commission.</span>
+        <span class="ar-only">حصل على <strong>المركز الأول</strong> في هيئة الأفلام.</span>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2023</span><span class="ar-only">٢٠٢٣</span></div>
+      <div class="ach-text">
+        <span class="en-only">Founded <strong>Safari</strong> &mdash; an application for ordering food for pickup.</span>
+        <span class="ar-only">أسّس تطبيق <strong>سفاري</strong> — لطلب الطعام واستلامه.</span>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2022</span><span class="ar-only">٢٠٢٢</span></div>
+      <div class="ach-text">
+        <span class="en-only">Executed a city-wide <strong>CCTV control room</strong> establishment, integrated with the Ministry of Interior&rsquo;s network for seamless surveillance operations.</span>
+        <span class="ar-only">نفّذ مشروع إنشاء <strong>غرفة تحكم كاميرات المراقبة</strong> على مستوى المدينة، مدمجة مع شبكة وزارة الداخلية لعمليات مراقبة متكاملة.</span>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2022</span><span class="ar-only">٢٠٢٢</span></div>
+      <div class="ach-text">
+        <span class="en-only">Founded <strong>Merayti</strong> &mdash; a platform for beauty and health services.</span>
+        <span class="ar-only">أسّس تطبيق <strong>مرايتي</strong> — منصّة لخدمات التجميل والصحة.</span>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2021</span><span class="ar-only">٢٠٢١</span></div>
+      <div class="ach-text">
+        <span class="en-only">Founded <strong>Sarefha</strong> &mdash; a marketplace for buying and selling used products.</span>
+        <span class="ar-only">أسّس تطبيق <strong>صرّفها</strong> — سوق لبيع وشراء المنتجات المستعملة.</span>
+      </div>
+    </div>
+    <div class="ach-item reveal">
+      <div class="ach-num"></div>
+      <div class="ach-year"><span class="en-only">2020</span><span class="ar-only">٢٠٢٠</span></div>
+      <div class="ach-text">
+        <span class="en-only">Implemented <strong>mobile key technology</strong>, enabling guests to use smartphones for room access.</span>
+        <span class="ar-only">طبّق <strong>تقنية المفتاح الذكي</strong>، لتمكين النزلاء من استخدام هواتفهم للدخول إلى الغرف.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="footer-section">
+  <div class="section-header" style="max-width: 1400px; margin: 0 auto 60px;">
+    <div class="section-num">
+      <span class="en-only">§ 05 — Credentials</span>
+      <span class="ar-only">§ ٠٥ — المؤهلات</span>
+    </div>
+    <h2 class="section-title">
+      <span class="en-only">Education & <em>certification.</em></span>
+      <span class="ar-only">التعليم و<em>الشهادات.</em></span>
+    </h2>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-block">
+      <h4>
+        <span class="en-only">Education</span>
+        <span class="ar-only">التعليم</span>
+      </h4>
+      <div class="edu-item">
+        <span class="year"><span class="en-only">2026</span><span class="ar-only">٢٠٢٦</span></span>
+        <h5>
+          <span class="en-only">Master of Artificial Intelligence</span>
+          <span class="ar-only">ماجستير في الذكاء الاصطناعي</span>
+        </h5>
+        <p>
+          <span class="en-only">Midocean University</span>
+          <span class="ar-only">جامعة ميد أوشن</span>
+        </p>
+      </div>
+      <div class="edu-item">
+        <span class="year"><span class="en-only">2018</span><span class="ar-only">٢٠١٨</span></span>
+        <h5>
+          <span class="en-only">Bachelor of Computer Science</span>
+          <span class="ar-only">بكالوريوس علوم الحاسب</span>
+        </h5>
+        <p>
+          <span class="en-only">New York Institute of Technology · USA</span>
+          <span class="ar-only">معهد نيويورك للتقنية · الولايات المتحدة</span>
+        </p>
+      </div>
+    </div>
+    <div class="footer-block">
+      <h4>
+        <span class="en-only">Certification & Languages</span>
+        <span class="ar-only">الشهادات واللغات</span>
+      </h4>
+      <div class="cert-item">
+        <span class="year"><span class="en-only">2023</span><span class="ar-only">٢٠٢٣</span></span>
+        <h5>
+          <span class="en-only">Project Management Professional (PMP)</span>
+          <span class="ar-only">شهادة محترف إدارة المشاريع (PMP)</span>
+        </h5>
+        <p>
+          <span class="en-only">Project Management Institute</span>
+          <span class="ar-only">معهد إدارة المشاريع</span>
+        </p>
+      </div>
+      <div class="cert-item">
+        <h5>
+          <span class="en-only">Languages</span>
+          <span class="ar-only">اللغات</span>
+        </h5>
+        <p style="font-style: normal; color: var(--paper); opacity: 0.85;">
+          <span class="en-only">Arabic — Native &nbsp;·&nbsp; English — Fluent</span>
+          <span class="ar-only">العربية — اللغة الأم &nbsp;·&nbsp; الإنجليزية — إجادة تامة</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>
+    <span class="en-only">Let&rsquo;s <em>build</em> something.</span>
+    <span class="ar-only">لنبنِ شيئاً <em>معاً</em>.</span>
+  </h2>
+  <p>
+    <span class="en-only">Open to senior IT leadership roles, advisory engagements & founder collaborations.</span>
+    <span class="ar-only">منفتح على مناصب القيادة العليا في تقنية المعلومات، والاستشارات، والتعاون التأسيسي.</span>
+  </p>
+  <div class="cta-btns">
+    <a class="btn" href="mailto:Rshukri94@gmail.com?subject=Inquiry%20from%20your%20CV%20website&body=Hello%20Rayan%2C%0A%0A">
+      <span class="en-only">Send an Email →</span>
+      <span class="ar-only">أرسل بريداً ←</span>
+    </a>
+    <a class="btn ghost" href="tel:+966560550567">
+      <span class="en-only">Call Directly</span>
+      <span class="ar-only">اتصل مباشرة</span>
+    </a>
+  </div>
+</section>
+
+<div class="footer-rail">
+  <span>
+    <span class="en-only">© 2026 Rayan Shukri</span>
+    <span class="ar-only">© ٢٠٢٦ ريان شكري</span>
+  </span>
+  <span class="mono">
+    <span class="en-only">Crafted in Madinah · بُني في المدينة</span>
+    <span class="ar-only">صُنِع في المدينة المنورة</span>
+  </span>
+  <span>
+    <span class="en-only">All rights reserved</span>
+    <span class="ar-only">جميع الحقوق محفوظة</span>
+  </span>
+</div>
+
+<script>
+  function setLang(lang) {
+    const body = document.body;
+    const html = document.documentElement;
+    if (lang === 'ar') {
+      body.setAttribute('dir', 'rtl');
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+      document.getElementById('btn-ar').classList.add('active');
+      document.getElementById('btn-en').classList.remove('active');
+    } else {
+      body.setAttribute('dir', 'ltr');
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+      document.getElementById('btn-en').classList.add('active');
+      document.getElementById('btn-ar').classList.remove('active');
+    }
+    try { localStorage.setItem('cv-lang', lang); } catch(e) {}
+  }
+  try {
+    const saved = localStorage.getItem('cv-lang');
+    if (saved === 'ar') setLang('ar');
+  } catch(e) {}
+
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
